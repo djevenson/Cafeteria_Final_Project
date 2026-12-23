@@ -4,19 +4,15 @@ from passlib.context import CryptContext
 from app.core.config import settings
 
 
-# ==========================================
-# Configuration du hachage
-# ===========================================
 
+# Configuration du hachage
 pwd_context = CryptContext(
     schemes=["bcrypt"],
     deprecated="auto"
 )
 
-# ===========================================
-# Hacher un mot de passe
-# ==========================================
 
+# Hacher un mot de passe
 def hash_password(password: str) -> str:
 
     if len(password.encode("utf-8")) > 72:
@@ -27,10 +23,8 @@ def hash_password(password: str) -> str:
     return pwd_context.hash(password)
 
 
-# ==========================================
-# Vérifier un mot de  passe
-# ===========================================
 
+# Vérifier un mot de  passe
 def verify_password(
     plain_password: str,
     hashed_password: str
@@ -45,10 +39,8 @@ def verify_password(
     )
 
 
-# ==========================================
-# Créer un token JWT
-# ==========================================
 
+# Créer un token JWT
 def create_access_token(
     user_id: int,
     expires_delta: timedelta | None = None
@@ -76,10 +68,8 @@ def create_access_token(
     return encoded_jwt
 
 
-# ==========================================
-# Vérifier un token JWT
-# ======================================
 
+# Vérifier un token JWT
 def verify_access_token(token: str) -> int | None:
 
     try:

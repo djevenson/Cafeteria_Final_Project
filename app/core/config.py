@@ -18,6 +18,13 @@ class Settings(BaseSettings):
     DB_PASSWORD: SecretStr
     DB_NAME: str
 
+
+    # Configuration ADMIN
+    ADMIN_FIRST_NAME: str
+    ADMIN_LAST_NAME: str
+    ADMIN_USERNAME: str
+    ADMIN_PASSWORD: SecretStr
+
     # Configuration Pydantic
     model_config = SettingsConfigDict(
         env_file=".env",
