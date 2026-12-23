@@ -1,4 +1,5 @@
 from datetime import datetime
+from sqlalchemy import Index, text
 
 from sqlalchemy import (
     BigInteger,
@@ -19,10 +20,17 @@ class Cart(Base):
     __tablename__ = "carts"
 
     __table_args__ = (
-        CheckConstraint(
-            "status IN ('ACTIVE', 'CHECKED_OUT', 'ABANDONED')",
-            name="ck_carts_status",
-        ),
+    CheckConstraint(
+        "status IN ('ACTIVE', 'CHECKED_OUT', 'ABANDONED')",
+        name="ck_carts_status",
+    ),
+
+    Index(
+        "uq_carts_one_active_per_user",
+        "user_id",
+        unique=True,
+        postgresql_where=text("status = 'ACTIVE'"),
+    ),
     )
 
     cart_id: Mapped[int] = mapped_column(

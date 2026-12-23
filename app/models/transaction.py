@@ -21,21 +21,57 @@ class Transaction(Base):
     __tablename__ = "transactions"
 
     __table_args__ = (
-        CheckConstraint(
-            "transaction_type IN "
-            "('CREDIT', 'DEBIT', 'REFUND', 'ADJUSTMENT')",
-            name="ck_transactions_type",
-        ),
-        CheckConstraint(
-            "status IN ('SUCCESS', 'FAILED')",
-            name="ck_transactions_status",
-        ),
-        CheckConstraint(
-            "amount > 0",
-            name="ck_transactions_amount",
-        ),
-    )
 
+    CheckConstraint(
+        "transaction_type IN "
+        "('CREDIT', 'DEBIT', 'REFUND', 'ADJUSTMENT')",
+        name="ck_transactions_type",
+    ),
+
+    CheckConstraint(
+        "status IN ('SUCCESS', 'FAILED')",
+        name="ck_transactions_status",
+    ),
+
+    CheckConstraint(
+        "amount > 0",
+        name="ck_transactions_amount",
+    ),
+
+    CheckConstraint(
+        """
+        (
+            status = 'FAILED'
+            AND balance_after = balance_before
+        )
+        OR
+        (
+            status = 'SUCCESS'
+            AND (
+                (
+                    transaction_type IN ('CREDIT', 'REFUND')
+                    AND balance_after = balance_before + amount
+                )
+                OR
+                (
+                    transaction_type = 'DEBIT'
+                    AND balance_after = balance_before - amount
+                )
+                OR
+                (
+                    transaction_type = 'ADJUSTMENT'
+                    AND (
+                        balance_after = balance_before + amount
+                        OR
+                        balance_after = balance_before - amount
+                    )
+                )
+            )
+        )
+        """,
+        name="ck_transactions_balance_consistency",
+    ),
+    )
     transaction_id: Mapped[int] = mapped_column(
         BigInteger,
         primary_key=True,

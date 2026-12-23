@@ -21,10 +21,22 @@ class Order(Base):
     __tablename__ = "orders"
 
     __table_args__ = (
-        CheckConstraint(
-            "total >= 0",
-            name="ck_orders_total",
-        ),
+    CheckConstraint(
+        "total >= 0",
+        name="ck_orders_total",
+    ),
+
+    CheckConstraint(
+        "status IN ("
+        "'PENDING', "
+        "'CONFIRMED', "
+        "'PREPARING', "
+        "'READY', "
+        "'COMPLETED', "
+        "'CANCELLED'"
+        ")",
+        name="ck_orders_status",
+    ),
     )
 
     order_id: Mapped[int] = mapped_column(

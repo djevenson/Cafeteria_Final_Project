@@ -1,44 +1,17 @@
 from typing import Annotated
-
-from fastapi import (
-    APIRouter,
-    Depends,
-    HTTPException,
-    status,
-)
-
-from fastapi.security import (
-    HTTPBearer,
-    HTTPAuthorizationCredentials,
-)
-
+from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-
 from database.connection import SessionLocal
-
-from models.user import User
-
-from app.core.security import (
-    hash_password,
-    verify_password,
-    create_access_token,
-    verify_access_token,
-)
-
-from app.schemas.auth_shema import (
-    UserRegister,
-    UserLogin,
-    UserResponse,
-    TokenResponse,
-)
+from app.models.user import User
+from app.core.security import hash_password, verify_password, create_access_token, verify_access_token
+from app.schemas.auth_shema import UserRegister, UserLogin, UserResponse, TokenResponse
 
 
-# ==========================================
+
 # Configuration du routeur
-# ==========================================
-
 router = APIRouter(
     tags=["Authentication"]
 )
@@ -46,25 +19,16 @@ router = APIRouter(
 security = HTTPBearer(auto_error=False)
 
 
-# ==========================================
 # Dépendance : connexion à la base
-# ==========================================
-
 def get_db():
-
     db = SessionLocal()
-
     try:
         yield db
-
     finally:
         db.close()
 
 
-# ==========================================
 # Dépendance : utilisateur connecté
-# ==========================================
-
 def get_current_user(
     credentials: Annotated[
         HTTPAuthorizationCredentials | None,
@@ -72,7 +36,6 @@ def get_current_user(
     ],
     db: Annotated[Session, Depends(get_db)]
 ) -> User:
-
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Authentification invalide",
@@ -100,10 +63,7 @@ def get_current_user(
     return user
 
 
-# ==========================================
 # POST /register
-# ==========================================
-
 @router.post(
     "/register",
     response_model=UserResponse,
@@ -160,10 +120,7 @@ def register(
     return new_user
 
 
-# ==========================================
 # POST /login
-# ==========================================
-
 @router.post(
     "/login",
     response_model=TokenResponse
@@ -214,10 +171,7 @@ def login(
     )
 
 
-# ==========================================
 # GET /me
-# ==========================================
-
 @router.get(
     "/me",
     response_model=UserResponse
@@ -228,5 +182,4 @@ def read_current_user(
         Depends(get_current_user)
     ]
 ):
-
     return current_user

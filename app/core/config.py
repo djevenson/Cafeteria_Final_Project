@@ -25,6 +25,11 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    # Configuration JWT
+    JWT_SECRET_KEY: SecretStr
+    JWT_ALGORITHM: str = "HS256"
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
 
 @lru_cache
 def get_settings() -> Settings:
