@@ -13,7 +13,6 @@ pwd_context = CryptContext(
     deprecated="auto"
 )
 
-
 # ===========================================
 # Hacher un mot de passe
 # ==========================================
