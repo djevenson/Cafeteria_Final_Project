@@ -7,6 +7,7 @@ from app.routers.categories import router as category_router
 from app.routers.products import router as product_router
 from app.routers.carts import router as cart_router
 from app.routers.orders import router as order_router
+from app.routers.transactions import router as tranx_router
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -47,6 +48,11 @@ app.include_router(
 app.include_router(
     order_router,
     prefix="/orders"
+)
+
+app.include_router(
+    tranx_router,
+    prefix="/transactions"
 )
 
 @app.get("/")

@@ -6,6 +6,7 @@ from app.models.product import Product
 from app.models.cart_item import CartItem
 from app.models.category import Category
 from app.models.order import Order
+from app.models.company_account import CompanyAccount
 
 
 __all__ = [
@@ -17,4 +18,5 @@ __all__ = [
     "Order",
     "OrderItem",
     "Transaction",
+    "CompanyAccount"
 ]
