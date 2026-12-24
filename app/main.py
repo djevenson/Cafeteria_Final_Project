@@ -1,10 +1,13 @@
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
 from app.core.config import settings
 from app.routers.auth import router as auth_router
 from app.routers.categories import router as category_router
 from app.routers.products import router as product_router
-from fastapi.staticfiles import StaticFiles
-from pathlib import Path
+from app.routers.carts import router as cart_router
+from app.routers.orders import router as order_router
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 UPLOAD_DIR = BASE_DIR / "uploads"
@@ -34,6 +37,16 @@ app.include_router(
 app.include_router(
     product_router,
     prefix="/products"
+)
+
+app.include_router(
+    cart_router,
+    prefix="/carts"
+)
+
+app.include_router(
+    order_router,
+    prefix="/orders"
 )
 
 @app.get("/")
