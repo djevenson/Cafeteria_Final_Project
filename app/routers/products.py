@@ -1,13 +1,12 @@
 from typing import Annotated
-from fastapi import APIRouter,Depends,HTTPException,status
+from decimal import Decimal
+from fastapi import APIRouter,Depends,HTTPException,status, UploadFile, File, Form
 from sqlalchemy.orm import Session
 from database.connection import get_db
 from app.schemas.product_shema import ProductCreation,ProductResponse
 from app.services import product_service
 from app.routers.auth import get_current_user
 from app.models.user import User
-from fastapi import UploadFile, File
-from pathlib import Path
 from pathlib import Path
 from uuid import uuid4
 
@@ -56,22 +55,32 @@ def require_admin(
 
     return current_user
 
+
 # 1. POST /products/
-@router.post(
-    "/",
-    response_model=ProductResponse,
-    status_code=status.HTTP_201_CREATED,
-)
+@router.post("/", response_model=ProductResponse, status_code=status.HTTP_201_CREATED)
 def create_product(
-    data: ProductCreation,
     db: Annotated[Session, Depends(get_db)],
     admin: Annotated[User, Depends(require_admin)],
+    category_id: Annotated[int, Form()],
+    product_name: Annotated[str, Form()],
+    price: Annotated[Decimal, Form()],
+    file: Annotated[UploadFile, File()],
+    quantity: Annotated[int, Form()] = 0,
+    description: Annotated[str | None, Form()] = None,
+    is_available: Annotated[bool, Form()] = True,
 ):
-
-    return product_service.create_product(
-        db=db,
-        data=data,
+    image_url = save_product_image(file)
+    data = ProductCreation(
+        category_id=category_id,
+        product_name=product_name,
+        price=price,
+        quantity=quantity,
+        description=description,
+        is_available=is_available,
+        image_url=image_url,
     )
+    return product_service.create_product(db=db, data=data)
+
 
 # 2. GET /products/
 @router.get(

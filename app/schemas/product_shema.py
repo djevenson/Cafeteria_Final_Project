@@ -11,6 +11,7 @@ class ProductCreation(BaseModel):
         max_length=150
     )
     description: str | None = None
+    image_url: str | None = None
     price: Decimal = Field(
         ge=0,
         max_digits=12,

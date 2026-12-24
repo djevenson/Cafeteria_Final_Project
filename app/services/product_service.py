@@ -27,6 +27,7 @@ def create_product(
         category_id=data.category_id,
         product_name=data.product_name,
         description=data.description,
+        image_url=data.image_url,
         price=data.price,
         quantity=data.quantity,
         is_available=data.is_available,
@@ -100,6 +101,7 @@ def update_product(
     product.category_id = data.category_id
     product.product_name = data.product_name
     product.description = data.description
+    product.image_url = data.image_url
     product.price = data.price
     product.quantity = data.quantity
     product.is_available = data.is_available
