@@ -114,7 +114,7 @@ Le fichier `database/init.sql` contient le script de création des tables et de 
 ### Cloner le projet
 
 ```bash
-git clone <URL_DU_REPOSITORY>
+git clone https://github.com/djevenson/Cafeteria_Final_Project
 cd Cafeteria_Final_Project
 ```
 
@@ -183,16 +183,22 @@ ReDoc :
 - Modèles des huit tables.
 - Authentification et connexion des utilisateurs.
 - Gestion des catégories (CRUD).
-
-**À développer :**
 - Gestion des produits.
 - Gestion des images des produits.
+
+**À développer :**
 - Gestion des paniers.
 - Gestion des commandes.
 - Gestion des transactions et des soldes.
 - Tests complets de l'application.
 
 ## 12. Auteur
+- Janvier Djevenson
+- Cornet Ezna
+- Dely Judkerly
+- Jane Lauramene
+
+Fall Semester 2026 AUC
 
 Projet universitaire : Cafeteria Management System.
 
