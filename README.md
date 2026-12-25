@@ -242,7 +242,7 @@ Ce système est développé dans le cadre d'un projet de session universitaire. 
 ## 12. Auteur
 - Janvier Djevenson
 - Cornet Ezna
-- Dely Judkerly
+- Dely Judekerly
 - Jane Lauramene
 
 Fall Semester 2026 AUC
