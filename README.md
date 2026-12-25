@@ -1,56 +1,56 @@
-# Cafeteria_Final_Project
+# Cafeteria Management System – Backend
 
+## 1. Présentation du projet
 
-# Cafeteria Management System  Backend
+**Cafeteria Management System** est un projet de session universitaire réalisé dans le cadre du cours de bases de données.
 
-## 1. Description
+L'objectif est de concevoir et de développer un système de gestion de cafétéria permettant de gérer les utilisateurs, les catégories, les produits, les paniers, les commandes et les transactions financières.
 
-Cafeteria Management System est une application de gestion de cafétéria destinée à faciliter la gestion des utilisateurs, des catégories, des produits, des paniers, des commandes et des transactions.
-
-Ce dépôt contient la partie Backend de l'application, développée avec **Python, FastAPI et PostgreSQL**.
+Le backend est développé avec **Python et FastAPI**, avec **PostgreSQL** comme système de gestion de base de données.
 
 ## 2. Technologies utilisées
 
-- Python 3.12
-- FastAPI
-- PostgreSQL
-- SQLAlchemy ORM
-- Pydantic
-- JWT (JSON Web Token)
-- Passlib / Bcrypt
-- Uvicorn
+- **Python** – Langage de programmation
+- **FastAPI** – Développement de l'API REST
+- **PostgreSQL** – Système de gestion de base de données
+- **SQLAlchemy** – ORM pour les interactions avec la base de données
+- **Pydantic** – Validation des données
+- **JWT** – Authentification
+- **Passlib / Bcrypt** – Hachage des mots de passe
+- **Uvicorn** – Serveur ASGI
 
-## 3. Architecture du projet
+## 3. Structure du projet
 
 ```text
 cafeteria-backend/
 │
 ├── app/
 │   ├── main.py
+│   │
 │   ├── core/
 │   │   ├── config.py
 │   │   └── security.py
+│   │
 │   ├── models/
-|   |    ├── __init__.py
-|   |    ├── user.py
-|   |    ├── category.py
-|   |    ├── product.py
-|   |    ├── cart.py
-|   |    ├── cart_item.py
-|   |    ├── order.py
-|   |    ├── order_item.py
-|   |    └── transaction.py
+│   │   ├── user.py
+│   │   ├── category.py
+│   │   ├── product.py
+│   │   ├── cart.py
+│   │   ├── cart_item.py
+│   │   ├── order.py
+│   │   ├── order_item.py
+│   │   ├── transaction.py
+│   │   ├── company_account.py
+│   │   ├── company_transaction.py
+│   │   └── __init__.py
+│   │
 │   ├── schemas/
-|   |   ├── auth_shema.py
-|   |   └── category_shema.py
+│   │
 │   ├── routers/
-|   |   ├── auth.py
-|   |   └── categories.py 
+│   │
 │   ├── services/
-|   |   └── category_services.py
-│   ├── dependencies/
-|   └── scripte/
-|       └── create_adm.py
+│   │
+│   └── dependencies/
 │
 ├── database/
 │   ├── connection.py
@@ -61,61 +61,99 @@ cafeteria-backend/
 │   └── products/
 │
 ├── tests/
+│
 ├── .env
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## 4. Fonctionnalités développées
+## 4. Fonctionnalités principales
 
 ### Authentification et utilisateurs
 - Inscription des utilisateurs.
-- Connexion des utilisateurs.
-- Authentification avec JWT.
-- Hachage des mots de passe.
-- Vérification de l'identité de l'utilisateur connecté.
+- Connexion avec authentification JWT.
+- Consultation du profil.
+- Gestion des rôles CLIENT et ADMIN.
+- Activation et désactivation des comptes clients.
 
 ### Gestion des catégories
 - Création de catégories.
-- Consultation de toutes les catégories.
-- Consultation d'une catégorie par son identifiant.
-- Modification des catégories.
-- Suppression des catégories.
-- Protection des opérations administratives par rôle ADMIN.
-- Gestion des doublons et des erreurs de suppression.
+- Consultation des catégories.
+- Modification et suppression des catégories.
+
+### Gestion des produits
+- Ajout de produits.
+- Consultation des produits.
+- Modification et suppression des produits.
+- Gestion des quantités et des prix.
+- Téléversement des images des produits.
+
+### Gestion du panier
+- Ajout de produits au panier.
+- Modification des quantités.
+- Suppression d'un article.
+- Calcul du total.
+- Vérification de la disponibilité des produits.
+
+### Gestion des commandes
+- Création d'une commande.
+- Consultation des commandes.
+- Modification du statut d'une commande.
+- Annulation d'une commande.
+- Gestion des remboursements et du stock.
+
+### Gestion des transactions
+- Recharge du solde des clients par l'administrateur.
+- Historique des transactions.
+- Consultation des transactions personnelles.
+- Gestion des crédits, débits et remboursements.
+
+### Gestion financière de l'entreprise
+- Consultation du solde de l'entreprise.
+- Historique des transactions de l'entreprise.
+- Enregistrement des paiements des commandes.
+- Gestion des remboursements.
+- Retraits sur le compte de l'entreprise.
+
+### Tableau de bord
+- Consultation du solde de l'entreprise.
+- Calcul du total des soldes des clients.
+- Calcul de la valeur du stock disponible.
+- Affichage d'un indicateur financier global.
 
 ## 5. Base de données
 
-Le projet utilise PostgreSQL.
+La base de données PostgreSQL contient les principales tables suivantes :
 
-La base de données est composée de huit tables principales :
+| Table | Description |
+|---|---|
+| users | Informations des utilisateurs |
+| categories | Catégories des produits |
+| products | Produits de la cafétéria |
+| carts | Paniers des clients |
+| cart_items | Articles des paniers |
+| orders | Commandes |
+| order_items | Articles des commandes |
+| transactions | Transactions des clients |
+| company_accounts | Compte financier de l'entreprise |
+| company_transactions | Transactions de l'entreprise |
 
-1. `users`
-2. `categories`
-3. `products`
-4. `carts`
-5. `cart_items`
-6. `orders`
-7. `order_items`
-8. `transactions`
+Le script SQL de création de la base de données se trouve dans `database/init.sql`.
 
-Les relations entre les tables sont gérées avec SQLAlchemy ORM.
-
-Le fichier `database/init.sql` contient le script de création des tables et de leurs contraintes.
-
-## 6. Installation
+## 6. Installation et configuration
 
 ### Prérequis
-- Python 3.12
-- PostgreSQL
-- Git
+
+- Python installé.
+- PostgreSQL installé.
+- Une base de données PostgreSQL nommée `cafeteria_db`.
 
 ### Cloner le projet
 
 ```bash
 git clone https://github.com/djevenson/Cafeteria_Final_Project
-cd Cafeteria_Final_Project
+cd cafeteria-backend
 ```
 
 ### Créer un environnement virtuel
@@ -124,12 +162,10 @@ cd Cafeteria_Final_Project
 python -m venv venv
 ```
 
-Activer l'environnement :
+Activer l'environnement virtuel sous Windows :
 
-Windows PowerShell :
-
-```powershell
-.\venv\Scripts\Activate.ps1
+```bash
+venv\Scripts\activate
 ```
 
 ### Installer les dépendances
@@ -138,59 +174,70 @@ Windows PowerShell :
 pip install -r requirements.txt
 ```
 
-## 7. Configuration
+### Configurer les variables d'environnement
 
-Créer un fichier `.env` à la racine du projet.
+Créer un fichier `.env` à la racine du projet et y configurer les informations de connexion PostgreSQL ainsi que la clé secrète JWT.
 
-Il doit contenir les paramètres de connexion PostgreSQL, la clé secrète JWT et les identifiants administrateur.
+Ne jamais partager les identifiants ou les clés secrètes.
 
-Ne jamais publier ce fichier sur GitHub.
+### Initialiser la base de données
 
-## 8. Lancement du serveur
+Exécuter le script `database/init.sql` dans PostgreSQL afin de créer les tables et les contraintes nécessaires.
+
+## 7. Lancer le serveur
+
+Depuis le dossier racine du projet :
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Le serveur sera accessible à l'adresse :
+L'API sera accessible à l'adresse :
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
-## 9. Documentation de l'API
+## 8. Documentation de l'API
 
 FastAPI génère automatiquement une documentation interactive.
 
-Swagger UI :
+- **Swagger UI :** http://127.0.0.1:8000/docs
+- **ReDoc :** http://127.0.0.1:8000/redoc
 
-`http://127.0.0.1:8000/docs`
+Ces interfaces permettent de consulter les routes, les paramètres et les schémas de données de l'API.
 
-ReDoc :
+## 9. Gestion des transactions financières
 
-`http://127.0.0.1:8000/redoc`
+Le système distingue deux types de soldes :
 
-## 10. Sécurité
+- **Solde client :** montant disponible sur le compte individuel de chaque client.
+- **Solde entreprise :** montant reçu par l'entreprise à travers les commandes.
 
-- Les mots de passe sont stockés sous forme de hash.
-- Les routes protégées utilisent JWT.
-- Les opérations administratives sont réservées aux utilisateurs ADMIN.
-- Les informations sensibles sont stockées dans les variables d'environnement.
+Lorsqu'une commande est créée, le montant est débité du client et ajouté au compte de l'entreprise.
 
-## 11. État du développement
+Lorsqu'une commande est annulée, le montant est remboursé au client et déduit du compte de l'entreprise.
 
-**Développé :**
-- Configuration initiale du Backend.
-- Connexion PostgreSQL avec SQLAlchemy.
-- Modèles des huit tables.
-- Authentification et connexion des utilisateurs.
-- Gestion des catégories (CRUD).
-- Gestion des produits.
-- Gestion des images des produits.
+Les opérations financières liées à une commande sont exécutées dans une même transaction de base de données afin de préserver la cohérence des données.
 
-**À développer :**
-- Gestion des paniers.
-- Gestion des commandes.
-- Gestion des transactions et des soldes.
-- Tests complets de l'application.
+## 10. Tests
+
+Les fonctionnalités du backend doivent être vérifiées avant la validation finale du projet.
+
+Les tests portent notamment sur :
+
+- L'authentification et les autorisations.
+- Les opérations CRUD.
+- La gestion du panier.
+- La création et l'annulation des commandes.
+- Les mouvements de soldes.
+- Les remboursements.
+- Les transactions du compte entreprise.
+- Les validations et la gestion des erreurs.
+
+## 11. Contexte académique
+
+Ce système est développé dans le cadre d'un projet de session universitaire. Il a pour objectif de mettre en pratique les notions de conception de bases de données, de relations entre les tables, de contraintes d'intégrité, de transactions SQL et de développement d'une API REST.
 
 ## 12. Auteur
 - Janvier Djevenson
@@ -203,3 +250,5 @@ Fall Semester 2026 AUC
 Projet universitaire : Cafeteria Management System.
 
 Backend développé avec Python, FastAPI et PostgreSQL.
+
+**Projet académique – Cafeteria Management System.**
