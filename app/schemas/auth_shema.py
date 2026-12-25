@@ -31,3 +31,21 @@ class UserResponse(BaseModel):
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class UserListResponse(BaseModel):
+    user_id: int
+    first_name: str
+    last_name: str
+    username: str
+    account_type: str
+    is_active: bool
+    created_at: datetime
+
+    model_config = ConfigDict(
+        from_attributes=True
+    )
+
+class UsersResponse(BaseModel):
+    users: list[UserListResponse]
+    total_users: int

@@ -6,17 +6,17 @@ aucun commit ni rollback ici. L'appelant valide ou annule l'ensemble.
 from datetime import datetime, timezone
 from decimal import Decimal
 from uuid import uuid4
-
-from fastapi import HTTPException
-from sqlalchemy import select
+from sqlalchemy import select, func
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
-
+from fastapi import HTTPException, status
 from app.models.company_account import CompanyAccount
 from app.models.company_transaction import CompanyTransaction
 from app.models.order import Order
 from app.schemas.company_finance_shema import (
-    CompanyBalanceResponse, CompanyTransactionResponse,
+    CompanyTransactionResponse,
+    CompanyTransactionHistoryResponse,
+    CompanyBalanceResponse
 )
 
 ACCOUNT_ID = 1
@@ -138,3 +138,58 @@ def cash_out(db: Session, amount: Decimal,
         if isinstance(exc, SQLAlchemyError):
             raise HTTPException(500, "Erreur de base de données") from exc
         raise
+
+# HISTORIQUE DES TRANSACTIONS ENTREPRISE
+def get_company_transactions(
+    db: Session,
+    skip: int = 0,
+    limit: int = 100,
+) -> CompanyTransactionHistoryResponse:
+
+    # 1. Valider la pagination
+    if skip < 0:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="skip ne peut pas être négatif",
+        )
+
+    if not 1 <= limit <= 100:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="limit doit être compris entre 1 et 100",
+        )
+
+    # 2. Compter toutes les transactions
+    count_statement = (
+        select(func.count())
+        .select_from(CompanyTransaction)
+    )
+
+    total_transactions = db.scalar(count_statement) or 0
+
+    # 3. Récupérer les transactions avec pagination
+    statement = (
+        select(CompanyTransaction)
+        .order_by(
+            CompanyTransaction.created_at.desc(),
+            CompanyTransaction.company_transaction_id.desc(),
+        )
+        .offset(skip)
+        .limit(limit)
+    )
+
+    transactions = db.scalars(statement).all()
+
+    # 4. Convertir les objets SQLAlchemy en schémas Pydantic
+    transaction_responses = [
+        CompanyTransactionResponse.model_validate(transaction)
+        for transaction in transactions
+    ]
+
+    # 5. Retourner l'historique
+    return CompanyTransactionHistoryResponse(
+        transactions=transaction_responses,
+        total_transactions=total_transactions,
+        skip=skip,
+        limit=limit,
+    )

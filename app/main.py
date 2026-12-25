@@ -8,6 +8,8 @@ from app.routers.products import router as product_router
 from app.routers.carts import router as cart_router
 from app.routers.orders import router as order_router
 from app.routers.transactions import router as tranx_router
+from app.routers.company_finance import router as finance_router
+from app.routers.users import router as user_router
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -30,6 +32,12 @@ app.include_router(
     auth_router,
     prefix="/auth",
 )
+
+app.include_router(
+    user_router,
+    prefix="/users"
+)
+
 app.include_router(
     category_router,
     prefix="/categories"    
@@ -53,6 +61,11 @@ app.include_router(
 app.include_router(
     tranx_router,
     prefix="/transactions"
+)
+
+app.include_router(
+    finance_router,
+    prefix="/company-finance"
 )
 
 @app.get("/")
