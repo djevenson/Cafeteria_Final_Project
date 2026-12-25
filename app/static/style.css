@@ -158,3 +158,8 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 nav a { padding: 8px 12px; border-radius: 8px; }
 nav a[aria-current="page"] { background: var(--blue); color: white; }
 #menu:target, #account:target, #orders:target { outline: none; }
+
+/* Nom et solde du compte connecté, visibles dans le bandeau. */
+.header-account { display: grid; gap: 2px; color: var(--deep); text-align: right; }
+.header-account span { font-weight: 700; }
+.header-account strong { color: var(--blue); font-size: .9rem; }

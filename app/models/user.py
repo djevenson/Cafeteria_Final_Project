@@ -65,7 +65,7 @@ class User(Base):
         nullable=False,
     )
 
-    # Solde simulé actuellement disponible.
+    # Solde actuellement disponible.
     balance: Mapped[Decimal] = mapped_column(
         Numeric(12, 2),
         default=Decimal("0.00"),

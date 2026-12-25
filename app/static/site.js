@@ -91,6 +91,11 @@ async function loadMenu() {
 // Actualise le panier, les commandes et les informations du compte.
 async function loadAccount() {
   const signed = Boolean(user);
+  element("header-account").hidden = !signed;
+  if (signed) {
+    element("header-name").textContent = user.first_name;
+    element("header-balance").textContent = "Solde : " + money(user.balance);
+  }
   document.querySelector(".layout").classList.toggle("has-cart", signed);
   element("guest").hidden = signed;
   element("signed-in").hidden = !signed;
@@ -181,7 +186,7 @@ element("checkout").onclick = async () => {
   try {
     order = await api("POST", "/checkout");
   } catch (error) {
-    status.textContent = error.message === "Solde simulé insuffisant"
+    status.textContent = error.message === "Solde insuffisant"
       ? "Solde insuffisant. Demandez à un administrateur de créditer votre compte."
       : error.message;
     button.disabled = false;
@@ -214,11 +219,13 @@ element("product-form").onsubmit = action(async () => {
   await loadMenu();
   notify("Produit ajouté.");
 });
-// Demande l'ajout d'un crédit simulé au compte indiqué.
+// Demande l'ajout d'un crédit au compte indiqué.
 element("credit-form").onsubmit = action(async () => {
   const form = new FormData(element("credit-form"));
   await api("POST", "/balances/" + form.get("user_id") + "/credit", {amount: form.get("amount")});
   element("credit-form").reset();
+  user = await api("GET", "/auth/me");
+  await loadAccount();
   notify("Solde crédité.");
 });
 // Charge puis affiche les synthèses de gestion.

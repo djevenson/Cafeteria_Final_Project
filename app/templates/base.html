@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Cafétéria scolaire{% endblock %}</title>
   {# Charge la feuille de style commune. #}
-  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=views2">
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=balance1">
 </head>
 <body>
   {# En-tête et navigation partagés par les pages. #}
@@ -16,6 +16,10 @@
       <a href="#account">Mon compte</a>
       <a href="#orders">Commandes</a>
     </nav>
+    <a class="header-account" id="header-account" href="#account" hidden>
+      <span id="header-name"></span>
+      <strong id="header-balance"></strong>
+    </a>
   </header>
   {# Zone du contenu principal des modèles. #}
   <main class="container">
@@ -24,7 +28,7 @@
     {% block content %}{% endblock %}
   </main>
   {# Charge les actions interactives du site. #}
-  <script src="{{ url_for('static', path='/site.js') }}?v=views2" defer></script>
+  <script src="{{ url_for('static', path='/site.js') }}?v=balance1" defer></script>
 </body>
 </html>
 

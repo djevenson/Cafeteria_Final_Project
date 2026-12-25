@@ -80,7 +80,7 @@ def set_cart_item(db: Session, user_id: int, product_id: int, quantity: int) -> 
     return result
 
 
-# Valide le panier, réserve le stock et enregistre le débit simulé.
+# Valide le panier, réserve le stock et enregistre le débit.
 def checkout(db: Session, user_id: int) -> dict:
     # Une seule validation couvre le stock, le solde, la commande et le débit.
     # Verrouille le compte pour lire son solde courant.
@@ -111,9 +111,9 @@ def checkout(db: Session, user_id: int) -> dict:
         total += product.price * item.quantity
     if total > MAX_MONEY:
         raise HTTPException(409, "Le total dépasse le montant maximal autorisé")
-    # Refuse une commande si le solde simulé est insuffisant.
+    # Refuse une commande si le solde est insuffisant.
     if user.balance < total:
-        raise HTTPException(409, "Solde simulé insuffisant")
+        raise HTTPException(409, "Solde insuffisant")
     # Prépare la commande avec le total vérifié.
     order = Order(user_id=user_id, cart_id=cart.cart_id, total=total, status="PENDING")
     db.add(order)
@@ -141,10 +141,10 @@ def checkout(db: Session, user_id: int) -> dict:
     # Valide les changements de la session dans PostgreSQL.
     db.commit()
     return {"order_id": order.order_id, "total": total, "status": order.status,
-            "balance": user.balance, "payment": "solde simulé"}
+            "balance": user.balance, "payment": "solde"}
 
 
-# Ajoute un crédit simulé au compte et garde une trace du mouvement.
+# Ajoute un crédit au compte et garde une trace du mouvement.
 def credit_balance(db: Session, user_id: int, amount: Decimal) -> dict:
     # Verrouille le compte pour lire son solde courant.
     user = db.scalar(select(User).where(User.user_id == user_id).with_for_update())

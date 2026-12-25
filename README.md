@@ -4,9 +4,9 @@ Application de cafétéria scolaire avec une API FastAPI, PostgreSQL, un site et
 
 ## Fonctionnement
 
-Un client crée un compte, consulte les produits, remplit son panier et valide une commande avec son solde simulé. La validation enregistre les lignes, retire le stock et débite le solde. Un administrateur gère les catégories et produits, crédite les soldes, fait avancer les commandes et consulte les rapports.
+Un client crée un compte, consulte les produits, remplit son panier et valide une commande avec son solde. La validation enregistre les lignes, retire le stock et débite le solde. Un administrateur gère les catégories et produits, crédite les soldes, fait avancer les commandes et consulte les rapports.
 
-Les paiements sont simulés par le solde interne. Le projet ne réalise aucun paiement bancaire. Les remboursements et annulations restent à développer.
+Le paiement en ligne utilise le solde du compte. Le projet ne réalise aucun paiement bancaire. Les remboursements et annulations restent à développer.
 
 ## Installation sous Windows
 
@@ -57,7 +57,7 @@ La documentation de l'API est disponible sur http://127.0.0.1:8000/docs. Le serv
 ## Parcours de démonstration
 
 1. Créez un compte client depuis le site ou la CLI.
-2. Connectez-vous comme administrateur et créditez le solde simulé de ce client.
+2. Connectez-vous comme administrateur et créditez le solde de ce client.
 3. Avec le compte client, ajoutez des produits au panier et validez la commande.
 4. Avec le compte administrateur, faites avancer la commande de PENDING à CONFIRMED, PREPARING, READY puis COMPLETED.
 
@@ -79,3 +79,7 @@ Les prix de démonstration ont été convertis depuis les montants en USD au tau
 de référence BRH du 24 décembre 2026 (1 USD = 130,8138 Gdes), puis arrondis à
 deux décimales. Le taux est fixe et aucune conversion automatique n’est effectuée.
 Les nouvelles saisies administrateur doivent être faites directement en Gdes.
+
+## Paiement en ligne
+
+La commande débite le solde du compte. Un administrateur peut créditer ce solde. Aucun paiement bancaire externe n’est connecté.

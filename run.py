@@ -42,6 +42,8 @@ def launch(choice):
     # Construit la commande qui lance Uvicorn avec le Python courant.
     command = [sys.executable, "-m", "uvicorn", "main:app", "--host", "127.0.0.1", "--port", "8000"]
     # Démarre le serveur dans un processus séparé.
+    if choice == "2":
+        command.append("--no-access-log")  # Garde le terminal lisible en mode CLI.
     server = subprocess.Popen(command, cwd=ROOT)
     try:
         # Attend le démarrage du serveur avant d'utiliser l'interface.

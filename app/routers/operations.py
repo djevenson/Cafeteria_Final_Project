@@ -1,5 +1,5 @@
 # Expose les opérations métier sous forme de routes HTTP.
-"""Routes des paniers, commandes, soldes simulés et rapports."""
+"""Routes des paniers, commandes, soldes et rapports."""
 from decimal import Decimal
 from typing import Annotated, Literal
 
@@ -25,7 +25,7 @@ class Quantity(BaseModel):
     quantity: int = Field(ge=0)
 
 
-# Décrit le montant du crédit simulé demandé.
+# Décrit le montant du crédit demandé.
 class Credit(BaseModel):
     # Montant du mouvement de solde.
     amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
@@ -50,7 +50,7 @@ def set_item(product_id: int, data: Quantity, db: Database, user: CurrentUser):
     return operations.set_cart_item(db, user.user_id, product_id, data.quantity)
 
 
-# Valide le panier, réserve le stock et enregistre le débit simulé.
+# Valide le panier, réserve le stock et enregistre le débit.
 @router.post("/checkout", status_code=201)
 def checkout(db: Database, user: CurrentUser):
     return operations.checkout(db, user.user_id)
@@ -68,7 +68,7 @@ def change_status(order_id: int, data: StatusChange, db: Database, admin: Admin)
     return operations.advance_order(db, order_id, data.status)
 
 
-# Enregistre le crédit simulé demandé pour un compte.
+# Enregistre le crédit demandé pour un compte.
 @router.post("/balances/{user_id}/credit")
 def credit(user_id: int, data: Credit, db: Database, admin: Admin):
     # Crédit pédagogique, sans connexion bancaire.
