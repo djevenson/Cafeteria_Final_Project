@@ -20,7 +20,7 @@ class ProductCreation(BaseModel):
     price: Decimal = Field(
         ge=0,
         max_digits=12,
-        decimal_places=2
+        decimal_places=0
     )
     # Nombre d'unités de cet article.
     quantity: int = Field(

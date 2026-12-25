@@ -5,17 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Cafétéria scolaire{% endblock %}</title>
   {# Charge la feuille de style commune. #}
-  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}?v=views2">
 </head>
 <body>
   {# En-tête et navigation partagés par les pages. #}
   <header class="topbar">
-    <a class="brand" href="/site"><span class="brand-icon">C</span><span>Cafétéria scolaire<small>Portail de commande</small></span></a>
+    <a class="brand" href="#menu"><img class="brand-logo" src="{{ url_for('static', path='/auc-logo.png') }}" alt="American University of the Caribbean"></a>
     <nav aria-label="Navigation principale">
       <a href="#menu">Menu</a>
       <a href="#account">Mon compte</a>
       <a href="#orders">Commandes</a>
-      <a href="/docs">API</a>
     </nav>
   </header>
   {# Zone du contenu principal des modèles. #}
@@ -24,10 +23,8 @@
     <p id="message" class="message" role="status" aria-live="polite"></p>
     {% block content %}{% endblock %}
   </main>
-  {# Pied de page commun. #}
-  <footer> Cafétéria scolaire · Projet CS 220 </footer>
   {# Charge les actions interactives du site. #}
-  <script src="{{ url_for('static', path='/site.js') }}" defer></script>
+  <script src="{{ url_for('static', path='/site.js') }}?v=views2" defer></script>
 </body>
 </html>
 

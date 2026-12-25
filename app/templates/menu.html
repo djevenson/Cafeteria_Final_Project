@@ -1,28 +1,35 @@
 {% extends "base.html" %}
 {% block content %}
-{# Bannière d'accueil du catalogue. #}
-<section class="hero" id="menu">
-  <span class="eyebrow">MENU DE LA CAFÉTÉRIA</span>
-  <h1>Bienvenue à la cafétéria</h1>
-  <p>Découvrez les produits disponibles et préparez votre commande.</p>
-</section>
-{# Répartit le catalogue et les panneaux du compte. #}
-<div class="layout">
-  <section class="catalog">
-    <div class="section-heading"><h2>Produits disponibles</h2><button id="refresh-menu" class="secondary">Actualiser</button></div>
-    {# JavaScript remplit cette zone avec les produits de l'API. #}
-    <div id="products" class="cards"></div>
+{# Chaque vue conserve son contenu pendant les changements de navigation. #}
+<div id="menu" class="site-view" tabindex="-1">
+  <section class="hero">
+    <span class="eyebrow">MENU DE LA CAFÉTÉRIA</span>
+    <h1>Bienvenue à la cafétéria</h1>
+    <p>Découvrez les produits disponibles et préparez votre commande.</p>
   </section>
-  <aside>
-    {# Insère le formulaire du compte. #}
-    {% include "login.html" %}
-    {# Insère le panier et les commandes. #}
-    {% include "orders.html" %}
-  </aside>
+  <div class="layout">
+    <section class="catalog">
+      <div class="section-heading"><h2>Produits disponibles</h2><button id="refresh-menu" class="secondary">Actualiser</button></div>
+      <div id="products" class="cards"></div>
+    </section>
+    <aside>
+{# Panneau du panier courant. #}
+<section class="panel" id="cart-panel" hidden>
+  <h2>Mon panier</h2>
+  <div id="cart"></div>
+  <p id="cart-total" class="total"></p>
+  <button id="checkout">Valider la commande</button>
+  <p id="checkout-status" role="status" aria-live="polite"></p>
+</section>
+    </aside>
+  </div>
 </div>
-{# Insère les formulaires de gestion. #}
-{% include "manage_products.html" %}
-{# Insère le panneau des rapports. #}
-{% include "reports.html" %}
+<div id="account" class="site-view" tabindex="-1" hidden>
+  {% include "login.html" %}
+  {% include "manage_products.html" %}
+  {% include "reports.html" %}
+</div>
+<div id="orders" class="site-view" tabindex="-1" hidden>
+  {% include "orders.html" %}
+</div>
 {% endblock %}
-

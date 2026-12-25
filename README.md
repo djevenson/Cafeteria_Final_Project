@@ -68,4 +68,14 @@ Les scripts SQL d'initialisation sont prévus pour une base neuve. Pour une base
 Janvier Djevenson, Cornet Ezna, Dely Judkerly et Jane Lauramene
 
 Fall Semester 2026 AUC
-
+
+
+
+
+## Monnaie du catalogue
+
+Les prix, soldes et montants saisissables sont exprimés en gourdes (Gdes / HTG).
+Les prix de démonstration ont été convertis depuis les montants en USD au taux
+de référence BRH du 24 décembre 2026 (1 USD = 130,8138 Gdes), puis arrondis à
+deux décimales. Le taux est fixe et aucune conversion automatique n’est effectuée.
+Les nouvelles saisies administrateur doivent être faites directement en Gdes.

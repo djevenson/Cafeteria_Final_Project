@@ -3,6 +3,8 @@ let token = "";
 let user = null;
 // Petit raccourci pour retrouver un élément HTML par son identifiant.
 const element = id => document.getElementById(id);
+// Les montants reçus de l’API sont déjà exprimés en gourdes.
+const money = value => Number(value).toLocaleString("fr-HT", {minimumFractionDigits: 0, maximumFractionDigits: 2}) + " Gdes";
 // Affiche un message dans la zone prévue pour les retours.
 const notify = text => { element("message").textContent = text; };
 
@@ -65,7 +67,7 @@ async function loadMenu() {
     description.textContent = product.description || "Produit du menu";
     const price = document.createElement("strong");
     price.className = "price";
-    price.textContent = product.price + " $";
+    price.textContent = money(product.price);
     const stock = document.createElement("small");
     stock.textContent = "Stock : " + product.quantity;
     card.append(title, description, price, stock);
@@ -89,31 +91,35 @@ async function loadMenu() {
 // Actualise le panier, les commandes et les informations du compte.
 async function loadAccount() {
   const signed = Boolean(user);
+  document.querySelector(".layout").classList.toggle("has-cart", signed);
   element("guest").hidden = signed;
   element("signed-in").hidden = !signed;
   element("cart-panel").hidden = !signed;
-  element("orders").hidden = !signed;
+  element("orders-guest").hidden = signed;
+  element("orders-content").hidden = !signed;
   element("admin-panel").hidden = user?.account_type !== "ADMIN";
   element("reports-panel").hidden = user?.account_type !== "ADMIN";
   if (!signed) return;
-  element("welcome").textContent = user.first_name + " · Solde simulé " + user.balance + " $";
+  element("welcome").textContent = user.first_name;
+  element("account-balance").textContent = "Solde : " + money(user.balance);
   const cart = await api("GET", "/cart");
+  element("checkout").disabled = !cart.items.length;
   element("cart").replaceChildren();
   // Affiche chaque ligne du panier avec son montant.
   for (const item of cart.items) {
-    addLine(element("cart"), item.name + " × " + item.quantity + " · " + item.subtotal + " $", "Retirer", async () => {
+    addLine(element("cart"), item.name + " × " + item.quantity + " · " + money(item.subtotal), "Retirer", async () => {
       await api("PUT", "/cart/items/" + item.product_id, {quantity: 0});
       await loadAccount();
     });
   }
-  element("cart-total").textContent = "Total : " + cart.total + " $";
+  element("cart-total").textContent = "Total : " + money(cart.total);
   const orders = await api("GET", "/orders");
   element("order-list").replaceChildren();
   // Affiche les commandes et le prochain état possible.
   for (const order of orders) {
     const next = {PENDING: "CONFIRMED", CONFIRMED: "PREPARING", PREPARING: "READY", READY: "COMPLETED"}[order.status];
     const canUpdate = user.account_type === "ADMIN" && next;
-    addLine(element("order-list"), "#" + order.order_id + " · " + order.status + " · " + order.total + " $",
+    addLine(element("order-list"), "#" + order.order_id + " · " + order.status + " · " + money(order.total),
       canUpdate ? "Passer à " + next : null, async () => {
         await api("PUT", "/orders/" + order.order_id + "/status", {status: next});
         await loadAccount();
@@ -123,7 +129,7 @@ async function loadAccount() {
   const movements = await api("GET", "/transactions");
   element("transactions").replaceChildren();
   // Présente les mouvements de solde du compte.
-  for (const movement of movements) addLine(element("transactions"), movement.type + " · " + movement.amount + " $");
+  for (const movement of movements) addLine(element("transactions"), movement.type + " · " + money(movement.amount));
   if (user.account_type === "ADMIN") {
     const categories = await api("GET", "/categories/");
     element("category-select").replaceChildren();
@@ -166,12 +172,31 @@ element("logout").onclick = action(async () => {
 // Recharge les informations quand le bouton Actualiser est utilisé.
 element("refresh-menu").onclick = action(refresh);
 // Demande au serveur de valider le panier.
-element("checkout").onclick = action(async () => {
-  await api("POST", "/checkout");
-  user = await api("GET", "/auth/me");
-  await refresh();
-  notify("Commande enregistrée.");
-});
+element("checkout").onclick = async () => {
+  const button = element("checkout");
+  const status = element("checkout-status");
+  button.disabled = true;
+  status.textContent = "Validation en cours…";
+  let order;
+  try {
+    order = await api("POST", "/checkout");
+  } catch (error) {
+    status.textContent = error.message === "Solde simulé insuffisant"
+      ? "Solde insuffisant. Demandez à un administrateur de créditer votre compte."
+      : error.message;
+    button.disabled = false;
+    return;
+  }
+  status.textContent = "Commande #" + order.order_id + " enregistrée.";
+  try {
+    user = await api("GET", "/auth/me");
+    await refresh();
+    location.hash = "orders";
+    notify("Commande #" + order.order_id + " enregistrée.");
+  } catch (error) {
+    status.textContent += " Actualisez la page pour voir le suivi.";
+  }
+};
 // Envoie la nouvelle catégorie au serveur.
 element("category-form").onsubmit = action(async () => {
   const form = new FormData(element("category-form"));
@@ -204,12 +229,26 @@ element("reports").onclick = action(async () => {
   const heading = document.createElement("h3");
   heading.textContent = "Commandes par jour";
   output.append(heading);
-  for (const row of report.daily) addLine(output, row.day + " · " + row.orders + " commandes · " + row.total + " $");
+  for (const row of report.daily) addLine(output, row.day + " · " + row.orders + " commandes · " + money(row.total));
   const popular = document.createElement("h3");
   popular.textContent = "Produits populaires";
   output.append(popular);
   for (const row of report.popular) addLine(output, row.name + " · " + row.quantity);
 });
+// Affiche une seule vue et conserve le compte connecté entre les clics.
+function showView() {
+  const requested = location.hash.slice(1);
+  const current = ["menu", "account", "orders"].includes(requested) ? requested : "menu";
+  for (const id of ["menu", "account", "orders"]) {
+    element(id).hidden = id !== current;
+    const link = document.querySelector(`nav a[href="#${id}"]`);
+    if (id === current) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", showView);
+showView();
 // Charge le menu dès l'ouverture de la page.
 action(refresh)();
 
