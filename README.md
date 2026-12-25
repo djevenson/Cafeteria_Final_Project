@@ -23,48 +23,75 @@ Ce dépôt contient la partie Backend de l'application, développée avec **Pyth
 ## 3. Architecture du projet
 
 ```text
-cafeteria-backend/
-│
+Cafeteria_final_project/
 ├── app/
-│   ├── main.py
 │   ├── core/
+│   │   ├── __init__.py
 │   │   ├── config.py
 │   │   └── security.py
-│   ├── models/
-|   |    ├── __init__.py
-|   |    ├── user.py
-|   |    ├── category.py
-|   |    ├── product.py
-|   |    ├── cart.py
-|   |    ├── cart_item.py
-|   |    ├── order.py
-|   |    ├── order_item.py
-|   |    └── transaction.py
-│   ├── schemas/
-|   |   ├── auth_shema.py
-|   |   └── category_shema.py
-│   ├── routers/
-|   |   ├── auth.py
-|   |   └── categories.py 
-│   ├── services/
-|   |   └── category_services.py
 │   ├── dependencies/
-|   └── scripte/
-|       └── create_adm.py
-│
+│   │   └── __init__.py
+│   ├── models/
+│   │   ├── __init__.py
+│   │   ├── cart_item.py
+│   │   ├── cart.py
+│   │   ├── category.py
+│   │   ├── order_item.py
+│   │   ├── order.py
+│   │   ├── product.py
+│   │   ├── transaction.py
+│   │   └── user.py
+│   ├── routers/
+│   │   ├── __init__.py
+│   │   ├── auth.py
+│   │   ├── categories.py
+│   │   ├── operations.py
+│   │   └── products.py
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   ├── auth_shema.py
+│   │   ├── category_shema.py
+│   │   └── product_shema.py
+│   ├── scripte/
+│   │   └── create_adm.py
+│   ├── services/
+│   │   ├── __init__.py
+│   │   ├── category_service.py
+│   │   ├── operations_service.py
+│   │   └── product_service.py
+│   ├── static/
+│   │   ├── auc-logo.png
+│   │   ├── site.js
+│   │   └── style.css
+│   ├── templates/
+│   │   ├── base.html
+│   │   ├── login.html
+│   │   ├── manage_products.html
+│   │   ├── menu.html
+│   │   ├── orders.html
+│   │   └── reports.html
+│   └── __init__.py
 ├── database/
-│   ├── connection.py
 │   ├── base.py
-│   └── init.sql
-│
-├── uploads/
-│   └── products/
-│
-├── tests/
+│   ├── business_queries.sql
+│   ├── connection.py
+│   ├── indexes.sql
+│   ├── init.sql
+│   ├── plans.sql
+│   └── seed.sql
+├── docs/
+│   ├── Guide_cafeteria_pour_tous.md
+│   ├── Guide_cafeteria_pour_tous.pdf
+│   ├── Rapport_technique_CS220.md
+│   └── Rapport_technique_CS220.pdf
 ├── .env
+├── .env.exemple
 ├── .gitignore
+├── cli.py
+├── main.py
+├── README.md
 ├── requirements.txt
-└── README.md
+└── run.py
 ```
 
 ## 4. Fonctionnalités développées
