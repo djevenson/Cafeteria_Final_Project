@@ -1,3 +1,4 @@
+# Déclare les éléments Python de ce module.
 from app.models.user import User
 from app.models.cart import Cart
 from app.models.order_item import OrderItem

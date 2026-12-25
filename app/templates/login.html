@@ -1,0 +1,29 @@
+{# Panneau du compte courant. #}
+<section class="panel" id="account">
+  <h2>Mon compte</h2>
+  {# Formulaires affichés lorsque personne n'est connecté. #}
+  <div id="guest">
+    <form id="login-form">
+      <label>Nom utilisateur<input name="username" required autocomplete="username"></label>
+      <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+      <button>Se connecter</button>
+    </form>
+    {# Formulaire d'inscription repliable. #}
+    <details>
+      <summary>Créer un compte élève</summary>
+      <form id="register-form">
+        <label>Prénom<input name="first_name" required></label>
+        <label>Nom<input name="last_name" required></label>
+        <label>Nom utilisateur<input name="username" required></label>
+        <label>Mot de passe<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+        <button class="secondary">Créer le compte</button>
+      </form>
+    </details>
+  </div>
+  {# Informations affichées après la connexion. #}
+  <div id="signed-in" hidden>
+    <p id="welcome"></p>
+    <button id="logout" class="secondary">Déconnexion</button>
+  </div>
+</section>
+

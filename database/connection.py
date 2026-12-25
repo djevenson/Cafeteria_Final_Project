@@ -1,3 +1,4 @@
+# Prépare les sessions SQLAlchemy utilisées par les opérations métier.
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker, Session
@@ -37,18 +38,22 @@ SessionLocal = sessionmaker(
 
 
 # 4. Dépendance FastAPI
+# Fournit une session de base de données à la route puis la ferme.
 def get_db():
     """
     Fournit une session SQLAlchemy à une route FastAPI.
     Ferme automatiquement la session après utilisation.
     """
 
+    # Ouvre une session pour la requête en cours.
     db: Session = SessionLocal()
 
     try:
+        # Fournit la session à la route qui l'a demandée.
         yield db
 
     finally:
+        # Libère la session même si la route rencontre une erreur.
         db.close()
 
 
@@ -56,13 +61,16 @@ def get_db():
 # 5. Tester la connexion PostgreSQL
 
 
+# Vérifie si PostgreSQL répond à une requête simple.
 def check_database_connection() -> bool:
     """
     Vérifie si PostgreSQL répond.
     """
 
     try:
+        # Ouvre une connexion temporaire pour la vérification.
         with engine.connect() as connection:
+            # Exécute une lecture minimale pour vérifier la connexion.
             connection.execute(text("SELECT 1"))
 
         return True

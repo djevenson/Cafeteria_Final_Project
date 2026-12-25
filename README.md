@@ -1,205 +1,71 @@
-# Cafeteria_Final_Project
+# Cafeteria Final Project
 
+Application de cafétéria scolaire avec une API FastAPI, PostgreSQL, un site et une interface de terminal. Les deux interfaces utilisent les mêmes données.
 
-# Cafeteria Management System  Backend
+## Fonctionnement
 
-## 1. Description
+Un client crée un compte, consulte les produits, remplit son panier et valide une commande avec son solde simulé. La validation enregistre les lignes, retire le stock et débite le solde. Un administrateur gère les catégories et produits, crédite les soldes, fait avancer les commandes et consulte les rapports.
 
-Cafeteria Management System est une application de gestion de cafétéria destinée à faciliter la gestion des utilisateurs, des catégories, des produits, des paniers, des commandes et des transactions.
+Les paiements sont simulés par le solde interne. Le projet ne réalise aucun paiement bancaire. Les remboursements et annulations restent à développer.
 
-Ce dépôt contient la partie Backend de l'application, développée avec **Python, FastAPI et PostgreSQL**.
+## Installation sous Windows
 
-## 2. Technologies utilisées
+Installez Python 3.12 et PostgreSQL. Dans PowerShell, depuis la racine du projet :
 
-- Python 3.12
-- FastAPI
-- PostgreSQL
-- SQLAlchemy ORM
-- Pydantic
-- JWT (JSON Web Token)
-- Passlib / Bcrypt
-- Uvicorn
+    python -m venv venv
+    .\venv\Scripts\Activate.ps1
+    python -m pip install -r requirements.txt
+    if (!(Test-Path .env)) { Copy-Item .env.exemple .env }
+    notepad .env
 
-## 3. Architecture du projet
+Renseignez les valeurs de configuration indiquées dans .env.exemple. Créez une base PostgreSQL dédiée et utilisez son nom dans DB_NAME. Les commandes suivantes supposent que la base et le compte PostgreSQL sont déjà créés et que ce compte possède les droits sur la base.
 
-```text
-cafeteria-backend/
-│
-├── app/
-│   ├── main.py
-│   ├── core/
-│   │   ├── config.py
-│   │   └── security.py
-│   ├── models/
-|   |    ├── __init__.py
-|   |    ├── user.py
-|   |    ├── category.py
-|   |    ├── product.py
-|   |    ├── cart.py
-|   |    ├── cart_item.py
-|   |    ├── order.py
-|   |    ├── order_item.py
-|   |    └── transaction.py
-│   ├── schemas/
-|   |   ├── auth_shema.py
-|   |   └── category_shema.py
-│   ├── routers/
-|   |   ├── auth.py
-|   |   └── categories.py 
-│   ├── services/
-|   |   └── category_services.py
-│   ├── dependencies/
-|   └── scripte/
-|       └── create_adm.py
-│
-├── database/
-│   ├── connection.py
-│   ├── base.py
-│   └── init.sql
-│
-├── uploads/
-│   └── products/
-│
-├── tests/
-├── .env
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+    psql -h localhost -U NOM_UTILISATEUR -d NOM_BASE -f database/init.sql
+    psql -h localhost -U NOM_UTILISATEUR -d NOM_BASE -f database/indexes.sql
+    psql -h localhost -U NOM_UTILISATEUR -d NOM_BASE -f database/seed.sql
 
-## 4. Fonctionnalités développées
+Remplacez NOM_UTILISATEUR et NOM_BASE par vos valeurs. Le script seed.sql ajoute des produits fictifs. Créez ensuite le compte administrateur avec les valeurs configurées.
 
-### Authentification et utilisateurs
-- Inscription des utilisateurs.
-- Connexion des utilisateurs.
-- Authentification avec JWT.
-- Hachage des mots de passe.
-- Vérification de l'identité de l'utilisateur connecté.
+    python -m app.scripte.create_adm
 
-### Gestion des catégories
-- Création de catégories.
-- Consultation de toutes les catégories.
-- Consultation d'une catégorie par son identifiant.
-- Modification des catégories.
-- Suppression des catégories.
-- Protection des opérations administratives par rôle ADMIN.
-- Gestion des doublons et des erreurs de suppression.
+## Démarrage
 
-## 5. Base de données
+    python run.py
 
-Le projet utilise PostgreSQL.
+Choisissez 1 pour le site, 2 pour la CLI ou 0 pour quitter. Le lanceur démarre FastAPI sur le port 8000. En mode web, il ouvre http://127.0.0.1:8000/site. Arrêtez le serveur avec Ctrl+C pour revenir au menu.
 
-La base de données est composée de huit tables principales :
+Vous pouvez aussi démarrer le serveur directement.
 
-1. `users`
-2. `categories`
-3. `products`
-4. `carts`
-5. `cart_items`
-6. `orders`
-7. `order_items`
-8. `transactions`
+    python -m uvicorn main:app --reload
 
-Les relations entre les tables sont gérées avec SQLAlchemy ORM.
+Dans un second terminal, après activation de l'environnement :
 
-Le fichier `database/init.sql` contient le script de création des tables et de leurs contraintes.
+    python cli.py
 
-## 6. Installation
+La documentation de l'API est disponible sur http://127.0.0.1:8000/docs. Le serveur doit rester démarré pendant l'utilisation de la CLI.
 
-### Prérequis
-- Python 3.12
-- PostgreSQL
-- Git
+## Fichiers
 
-### Cloner le projet
+- main.py assemble les routes et sert les modèles HTML.
+- app/templates contient les pages HTML et app/static le style et le JavaScript.
+- app/routers contient les routes et app/services les opérations métier.
+- app/models contient les modèles SQLAlchemy.
+- database/init.sql crée les tables, indexes.sql ajoute les index et seed.sql fournit les exemples.
+- database/business_queries.sql contient les requêtes métier et plans.sql les commandes d'analyse des plans.
+- cli.py propose le client terminal. run.py lance le menu de démarrage.
 
-```bash
-git clone https://github.com/djevenson/Cafeteria_Final_Project
-cd Cafeteria_Final_Project
-```
+## Parcours de démonstration
 
-### Créer un environnement virtuel
+1. Créez un compte client depuis le site ou la CLI.
+2. Connectez-vous comme administrateur et créditez le solde simulé de ce client.
+3. Avec le compte client, ajoutez des produits au panier et validez la commande.
+4. Avec le compte administrateur, faites avancer la commande de PENDING à CONFIRMED, PREPARING, READY puis COMPLETED.
 
-```bash
-python -m venv venv
-```
+Les scripts SQL d'initialisation sont prévus pour une base neuve. Pour une base existante, examinez les changements de schéma avant de les appliquer.
 
-Activer l'environnement :
+## Équipe
 
-Windows PowerShell :
-
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-### Installer les dépendances
-
-```bash
-pip install -r requirements.txt
-```
-
-## 7. Configuration
-
-Créer un fichier `.env` à la racine du projet.
-
-Il doit contenir les paramètres de connexion PostgreSQL, la clé secrète JWT et les identifiants administrateur.
-
-Ne jamais publier ce fichier sur GitHub.
-
-## 8. Lancement du serveur
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Le serveur sera accessible à l'adresse :
-
-`http://127.0.0.1:8000`
-
-## 9. Documentation de l'API
-
-FastAPI génère automatiquement une documentation interactive.
-
-Swagger UI :
-
-`http://127.0.0.1:8000/docs`
-
-ReDoc :
-
-`http://127.0.0.1:8000/redoc`
-
-## 10. Sécurité
-
-- Les mots de passe sont stockés sous forme de hash.
-- Les routes protégées utilisent JWT.
-- Les opérations administratives sont réservées aux utilisateurs ADMIN.
-- Les informations sensibles sont stockées dans les variables d'environnement.
-
-## 11. État du développement
-
-**Développé :**
-- Configuration initiale du Backend.
-- Connexion PostgreSQL avec SQLAlchemy.
-- Modèles des huit tables.
-- Authentification et connexion des utilisateurs.
-- Gestion des catégories (CRUD).
-- Gestion des produits.
-- Gestion des images des produits.
-
-**À développer :**
-- Gestion des paniers.
-- Gestion des commandes.
-- Gestion des transactions et des soldes.
-- Tests complets de l'application.
-
-## 12. Auteur
-- Janvier Djevenson
-- Cornet Ezna
-- Dely Judkerly
-- Jane Lauramene
+Janvier Djevenson, Cornet Ezna, Dely Judkerly et Jane Lauramene
 
 Fall Semester 2026 AUC
-
-Projet universitaire : Cafeteria Management System.
-
-Backend développé avec Python, FastAPI et PostgreSQL.
+

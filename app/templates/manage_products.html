@@ -1,0 +1,29 @@
+{# Panneau de gestion affiché pour un administrateur. #}
+<section class="panel admin-panel" id="admin-panel" hidden>
+  <h2>Administration</h2>
+  <div class="admin-grid">
+    {# Formulaire de création d'une catégorie. #}
+    <form id="category-form">
+      <h3>Ajouter une catégorie</h3>
+      <label>Nom<input name="category_name" required></label>
+      <button>Ajouter</button>
+    </form>
+    {# Formulaire de création d'un produit. #}
+    <form id="product-form">
+      <h3>Ajouter un produit</h3>
+      <label>Catégorie<select name="category_id" id="category-select" required></select></label>
+      <label>Nom<input name="product_name" required></label>
+      <label>Prix<input name="price" type="number" min="0" step="0.01" required></label>
+      <label>Stock<input name="quantity" type="number" min="0" required></label>
+      <button>Ajouter</button>
+    </form>
+    {# Formulaire de crédit du solde simulé. #}
+    <form id="credit-form">
+      <h3>Crédit simulé</h3>
+      <label>ID utilisateur<input name="user_id" type="number" min="1" required></label>
+      <label>Montant<input name="amount" type="number" min="0.01" step="0.01" required></label>
+      <button>Créditer</button>
+    </form>
+  </div>
+</section>
+

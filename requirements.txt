@@ -7,3 +7,4 @@ pydantic-settings                   # Settings	Configuration
 python-jose[cryptography]           # Gestion des tokens JWT
 passlib[bcrypt]                     # Hachage des mots de passe
 python-multipart                    #Téléchargement des photos    
+jinja2                             # Modèles HTML

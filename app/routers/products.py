@@ -1,3 +1,4 @@
+# Relie les adresses du catalogue au service des produits.
 from typing import Annotated
 from fastapi import APIRouter,Depends,HTTPException,status
 from sqlalchemy.orm import Session
@@ -23,6 +24,7 @@ router = APIRouter(
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
+# Enregistre l'image associée à un produit et renvoie son chemin.
 def save_product_image(file: UploadFile) -> str:
     extension = Path(file.filename).suffix.lower()
 
@@ -57,6 +59,7 @@ def require_admin(
     return current_user
 
 # 1. POST /products/
+# Crée un produit dans une catégorie existante.
 @router.post(
     "/",
     response_model=ProductResponse,
@@ -74,6 +77,7 @@ def create_product(
     )
 
 # 2. GET /products/
+# Lit les produits du catalogue dans l'ordre de leurs identifiants.
 @router.get(
     "/",
     response_model=list[ProductResponse],
@@ -87,6 +91,7 @@ def get_products(
     )
 
 # 3. GET /products/{product_id}
+# Recherche le produit demandé par son identifiant.
 @router.get(
     "/{product_id}",
     response_model=ProductResponse,
@@ -102,6 +107,7 @@ def get_product(
     )
 
 # 4. PUT /products/{product_id}
+# Met à jour les champs d'un produit et vérifie sa catégorie.
 @router.put(
     "/{product_id}",
     response_model=ProductResponse,
@@ -120,6 +126,7 @@ def update_product(
     )
 
 # 5. DELETE /products/{product_id}
+# Tente de supprimer un produit et signale les références qui l'empêchent.
 @router.delete(
     "/{product_id}",
     status_code=status.HTTP_204_NO_CONTENT,
@@ -138,6 +145,7 @@ def delete_product(
     return None
 
 # 6. Add photo
+# Associe au produit l'image reçue par la route.
 @router.post("/{product_id}/image")
 def upload_product_image(
     product_id: int,

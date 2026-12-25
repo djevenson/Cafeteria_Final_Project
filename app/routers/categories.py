@@ -1,3 +1,4 @@
+# Relie les adresses de catégories au service correspondant.
 from typing import Annotated
 
 from fastapi import (
@@ -42,6 +43,7 @@ def require_admin(
 
 
 # 1. POST /categories/
+# Crée une catégorie après avoir vérifié son nom.
 @router.post(
     "/",
     response_model=CategoryResponse,
@@ -61,6 +63,7 @@ def create_category(
 
 
 # 2. GET /categories/
+# Lit les catégories dans l'ordre de leurs identifiants.
 @router.get(
     "/",
     response_model=list[CategoryResponse],
@@ -76,6 +79,7 @@ def get_categories(
 
 
 # 3. GET /categories/{category_id}
+# Recherche une catégorie et signale son absence.
 @router.get(
     "/{category_id}",
     response_model=CategoryResponse,
@@ -93,6 +97,7 @@ def get_category(
 
 
 # 4. PUT /categories/{category_id}
+# Modifie les informations d'une catégorie existante.
 @router.put(
     "/{category_id}",
     response_model=CategoryResponse,
@@ -113,6 +118,7 @@ def update_category(
 
 
 # 5. DELETE /categories/{category_id}
+# Supprime une catégorie si elle peut être retirée.
 @router.delete(
     "/{category_id}",
     status_code=status.HTTP_204_NO_CONTENT,

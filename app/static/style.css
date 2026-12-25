@@ -1,0 +1,139 @@
+/* Couleurs et police communes au thème bleu et blanc. */
+:root {
+  --blue: #155bc2;
+  --deep: #103d80;
+  --light: #eaf3ff;
+  --white: #ffffff;
+  --ink: #173252;
+  --muted: #516b88;
+  --line: #d5e4f5;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f2f7ff;
+}
+/* Inclut les bordures dans le calcul des dimensions. */
+* { box-sizing: border-box; }
+/* Masque les panneaux qui ne sont pas affichés. */
+[hidden] { display: none !important; }
+/* Retire la marge par défaut du navigateur. */
+body { margin: 0; }
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Bandeau de navigation en haut de page. */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  background: var(--white); border-bottom: 3px solid var(--blue);
+  padding: 15px max(5vw, 20px); position: sticky; top: 0; z-index: 2;
+}
+/* Présentation du nom et du symbole de la cafétéria. */
+.brand { display: flex; align-items: center; gap: 12px; color: var(--deep); font-weight: 800; font-size: 1.2rem; }
+.brand:hover { text-decoration: none; }
+/* Petit symbole bleu de la marque. */
+.brand-icon {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
+  background: var(--blue); color: white; font-size: 1.5rem;
+}
+/* Sous-titre affiché sous le nom. */
+.brand small { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
+/* Disposition des liens de navigation. */
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+/* Couleur et graisse des liens. */
+nav a { color: var(--deep); font-weight: 650; }
+/* Largeur maximale et marges du contenu. */
+.container { max-width: 1200px; margin: 26px auto; padding: 0 20px; }
+/* Bannière d'accueil avec un dégradé bleu. */
+.hero {
+  padding: clamp(24px, 5vw, 54px); border-radius: 20px;
+  background: linear-gradient(120deg, var(--deep), var(--blue));
+  color: white; box-shadow: 0 10px 25px #155bc228;
+}
+/* Petit titre placé au-dessus du titre principal. */
+.eyebrow { font-size: .75rem; font-weight: 800; letter-spacing: .13em; color: #cfe3ff; }
+/* Taille adaptable du titre principal. */
+h1 { font-size: clamp(2rem, 4.5vw, 3.4rem); line-height: 1.12; margin: 10px 0; }
+/* Texte de présentation sur la bannière. */
+.hero p { margin: 0; color: #e2efff; font-size: 1.05rem; }
+/* Présentation des titres de section. */
+h2 { font-size: 1.4rem; margin: 0 0 14px; color: var(--deep); }
+/* Présentation des sous-titres. */
+h3 { color: var(--deep); margin: 0 0 8px; }
+/* Répartit le catalogue et les panneaux du compte. */
+.layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(270px, 1fr); gap: 20px; align-items: start; margin-top: 24px; }
+/* Aligne un titre avec son bouton d'action. */
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.section-heading h2 { margin: 0; }
+/* Dispose les cartes de produits en colonnes adaptables. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+/* Fond blanc et bordure des panneaux et cartes. */
+.panel, .product-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 15px;
+  box-shadow: 0 4px 16px #174b8610; padding: 18px;
+}
+/* Espacement entre les panneaux. */
+.panel { margin-bottom: 16px; }
+/* Aligne le contenu d'une carte de produit. */
+.product-card { display: flex; flex-direction: column; gap: 8px; }
+/* Dimensions et recadrage des images de produits. */
+.product-card img { width: 100%; height: 140px; object-fit: cover; border-radius: 9px; }
+/* Présentation de la description d'un produit. */
+.product-card p { color: var(--muted); margin: 0; flex: 1; }
+/* Présentation de la quantité disponible. */
+.product-card small { color: var(--muted); }
+/* Met le prix en évidence. */
+.price { color: var(--blue); font-size: 1.3rem; }
+/* Style commun des boutons. */
+button {
+  background: var(--blue); color: white; border: 1px solid var(--blue); border-radius: 9px;
+  padding: 9px 14px; font: inherit; font-weight: 650; cursor: pointer;
+}
+/* Aspect d'un bouton survolé. */
+button:hover { background: var(--deep); border-color: var(--deep); }
+/* Style des boutons secondaires. */
+button.secondary { color: var(--deep); background: var(--light); border-color: var(--line); }
+/* Style des boutons secondaires. */
+button.secondary:hover { background: #d7e8ff; }
+/* Repère visuel pour la navigation au clavier. */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #79adff; outline-offset: 2px;
+}
+/* Disposition verticale des champs de formulaire. */
+form { display: grid; gap: 10px; }
+/* Libellés des champs de saisie. */
+label { display: grid; gap: 5px; font-size: .9rem; font-weight: 650; color: var(--deep); }
+/* Présentation commune des champs et listes. */
+input, select {
+  width: 100%; border: 1px solid #b9d0eb; background: white; color: var(--ink);
+  border-radius: 8px; font: inherit; padding: 9px;
+}
+/* Espacement du formulaire repliable. */
+details { margin-top: 14px; }
+/* Présentation du titre du formulaire repliable. */
+summary { color: var(--blue); font-weight: 650; cursor: pointer; margin-bottom: 8px; }
+/* Alignement d'une ligne de panier ou de commande. */
+.list-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+/* Taille des boutons placés dans une liste. */
+.list-row button { font-size: .8rem; padding: 6px 9px; }
+/* Mise en évidence du montant total. */
+.total { font-weight: 800; color: var(--deep); }
+/* Espacement des panneaux de gestion. */
+.admin-panel { margin-top: 20px; }
+/* Disposition des formulaires de gestion. */
+.admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+/* Masque la zone de message lorsqu'elle est vide. */
+.message:empty { display: none; }
+/* Présentation des messages de retour. */
+.message { background: var(--light); color: var(--deep); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px; }
+/* Présentation du pied de page. */
+footer { text-align: center; padding: 25px; color: var(--muted); font-size: .85rem; }
+/* Adapte la disposition aux petits écrans. */
+@media (max-width: 760px) {
+  /* Bandeau de navigation en haut de page. */
+  .topbar { position: static; align-items: flex-start; flex-direction: column; gap: 10px; }
+  /* Répartit le catalogue et les panneaux du compte. */
+  .layout { grid-template-columns: 1fr; }
+  /* Largeur maximale et marges du contenu. */
+  .container { padding: 0 14px; margin-top: 14px; }
+  /* Disposition des liens de navigation. */
+  nav { gap: 12px; }
+}
+

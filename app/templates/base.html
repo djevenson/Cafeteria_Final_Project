@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cafétéria scolaire{% endblock %}</title>
+  {# Charge la feuille de style commune. #}
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+  {# En-tête et navigation partagés par les pages. #}
+  <header class="topbar">
+    <a class="brand" href="/site"><span class="brand-icon">C</span><span>Cafétéria scolaire<small>Portail de commande</small></span></a>
+    <nav aria-label="Navigation principale">
+      <a href="#menu">Menu</a>
+      <a href="#account">Mon compte</a>
+      <a href="#orders">Commandes</a>
+      <a href="/docs">API</a>
+    </nav>
+  </header>
+  {# Zone du contenu principal des modèles. #}
+  <main class="container">
+    {# Zone utilisée par JavaScript pour les messages. #}
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    {% block content %}{% endblock %}
+  </main>
+  {# Pied de page commun. #}
+  <footer> Cafétéria scolaire · Projet CS 220 </footer>
+  {# Charge les actions interactives du site. #}
+  <script src="{{ url_for('static', path='/site.js') }}" defer></script>
+</body>
+</html>
+
+

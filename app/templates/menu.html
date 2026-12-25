@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+{# Bannière d'accueil du catalogue. #}
+<section class="hero" id="menu">
+  <span class="eyebrow">MENU DE LA CAFÉTÉRIA</span>
+  <h1>Bienvenue à la cafétéria</h1>
+  <p>Découvrez les produits disponibles et préparez votre commande.</p>
+</section>
+{# Répartit le catalogue et les panneaux du compte. #}
+<div class="layout">
+  <section class="catalog">
+    <div class="section-heading"><h2>Produits disponibles</h2><button id="refresh-menu" class="secondary">Actualiser</button></div>
+    {# JavaScript remplit cette zone avec les produits de l'API. #}
+    <div id="products" class="cards"></div>
+  </section>
+  <aside>
+    {# Insère le formulaire du compte. #}
+    {% include "login.html" %}
+    {# Insère le panier et les commandes. #}
+    {% include "orders.html" %}
+  </aside>
+</div>
+{# Insère les formulaires de gestion. #}
+{% include "manage_products.html" %}
+{# Insère le panneau des rapports. #}
+{% include "reports.html" %}
+{% endblock %}
+
