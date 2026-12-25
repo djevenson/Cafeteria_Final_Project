@@ -75,11 +75,34 @@ Fall Semester 2026 AUC
 ## Monnaie du catalogue
 
 Les prix, soldes et montants saisissables sont exprimés en gourdes (Gdes / HTG).
-Les prix de démonstration ont été convertis depuis les montants en USD au taux
-de référence BRH du 24 décembre 2026 (1 USD = 130,8138 Gdes), puis arrondis à
-deux décimales. Le taux est fixe et aucune conversion automatique n’est effectuée.
+Les prix de démonstration ont été convertis au taux de référence BRH du
+24 décembre 2026 (1 USD = 130,8138 Gdes), puis arrondis à la gourde entière.
+PostgreSQL conserve une précision de deux décimales pour les montants.
+Aucune conversion automatique n’est effectuée.
 Les nouvelles saisies administrateur doivent être faites directement en Gdes.
 
 ## Paiement en ligne
 
 La commande débite le solde du compte. Un administrateur peut créditer ce solde. Aucun paiement bancaire externe n’est connecté.
+
+## Documentation CS 220
+
+- [Rapport technique en PDF](docs/Rapport_technique_CS220.pdf) - conception, règles métier, ERD, schéma relationnel, normalisation, requêtes, plans, transactions et tests.
+- [Version modifiable du rapport](docs/Rapport_technique_CS220.md) - source Markdown à adapter avant remise.
+
+Le dictionnaire des données figure en annexes du rapport. Les plans et tests
+observés sont datés dans le document. Les essais non réalisés y sont indiqués.
+
+## Précisions d’utilisation
+
+- Le solde apparaît après connexion, dans le bandeau et dans « Mon compte ».
+- Pour payer une commande, le compte doit disposer d’un solde suffisant.
+- Un administrateur peut créditer le solde depuis son compte ou avec l’option 8 du CLI.
+- Les options 1 à 6 du CLI donnent accès au catalogue, au panier, aux commandes et aux mouvements. Les options 7 à 11 apparaissent pour ADMIN.
+- Le paiement utilise le solde interne. Aucun service bancaire externe n’est connecté.
+
+## Guide pour tous
+
+[Guide de fonctionnement en français simple](docs/Guide_cafeteria_pour_tous.pdf)
+
+[Version modifiable](docs/Guide_cafeteria_pour_tous.md)
