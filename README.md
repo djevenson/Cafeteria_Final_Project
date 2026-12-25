@@ -1,230 +1,161 @@
-# Cafeteria_Final_Project
+# Cafeteria Final Project
 
+Application universitaire de gestion d’une cafétéria scolaire, réalisée pour le cours CS 220 à l’American University of the Caribbean. Le projet comprend une API, un site web et une interface de terminal. Les deux interfaces utilisent les mêmes données PostgreSQL.
 
-# Cafeteria Management System  Backend
+## Fonctionnement
 
-## 1. Description
+Un client crée un compte, consulte les produits, remplit son panier et valide une commande. À la validation, le système vérifie le stock et le solde, enregistre la commande, retire les quantités et débite le solde. L’administrateur gère le catalogue, crédite les comptes, fait avancer les commandes et consulte les rapports.
 
-Cafeteria Management System est une application de gestion de cafétéria destinée à faciliter la gestion des utilisateurs, des catégories, des produits, des paniers, des commandes et des transactions.
+Les montants sont exprimés en gourdes (Gdes). Le paiement en ligne utilise le solde interne du compte. Aucun paiement bancaire externe n’est connecté.
 
-Ce dépôt contient la partie Backend de l'application, développée avec **Python, FastAPI et PostgreSQL**.
+## Fonctionnalités
 
-## 2. Technologies utilisées
+- **Comptes** - inscription, connexion et distinction entre les rôles CLIENT et ADMIN.
+- **Catalogue** - consultation des produits, prix, catégories et stocks. L’API permet de créer, modifier et supprimer des catégories et des produits, selon les références existantes.
+- **Images** - l’API permet d’associer une image à un produit. Les fichiers sont conservés dans `uploads/products`.
+- **Panier** - ajout, modification et retrait de produits avant validation.
+- **Commandes** - validation, historique et suivi des états PENDING, CONFIRMED, PREPARING, READY et COMPLETED.
+- **Solde et mouvements** - crédit administratif, débit à la commande et consultation des transactions.
+- **Rapports** - synthèse des commandes par jour et des produits les plus commandés.
 
-- Python 3.12
-- FastAPI
-- PostgreSQL
-- SQLAlchemy ORM
-- Pydantic
-- JWT (JSON Web Token)
-- Passlib / Bcrypt
-- Uvicorn
+Le site propose les vues Menu, Mon compte et Commandes. Le terminal propose les actions principales avec des choix numérotés. Certaines opérations de modification ou de suppression sont accessibles par l’API.
 
-## 3. Architecture du projet
+## Technologies
+
+| Technologie | Rôle dans le projet |
+| --- | --- |
+| Python | Règles métier et lanceur du programme |
+| FastAPI / Uvicorn | Réception des demandes et exécution du serveur local |
+| PostgreSQL | Stockage des comptes, produits, commandes et mouvements |
+| SQLAlchemy | Accès aux données PostgreSQL depuis Python |
+| Pydantic | Validation des données échangées avec l’API |
+| HTML, CSS, JavaScript, Jinja2 | Pages et interactions du site |
+| JWT et Passlib | Prise en charge des sessions et des mots de passe |
+
+## Organisation des fichiers
 
 ```text
 Cafeteria_final_project/
 ├── app/
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── config.py
-│   │   └── security.py
-│   ├── dependencies/
-│   │   └── __init__.py
-│   ├── models/
-│   │   ├── __init__.py
-│   │   ├── cart_item.py
-│   │   ├── cart.py
-│   │   ├── category.py
-│   │   ├── order_item.py
-│   │   ├── order.py
-│   │   ├── product.py
-│   │   ├── transaction.py
-│   │   └── user.py
-│   ├── routers/
-│   │   ├── __init__.py
-│   │   ├── auth.py
-│   │   ├── categories.py
-│   │   ├── operations.py
-│   │   └── products.py
-│   ├── schemas/
-│   │   ├── __init__.py
-│   │   ├── auth_shema.py
-│   │   ├── category_shema.py
-│   │   └── product_shema.py
-│   ├── scripte/
-│   │   └── create_adm.py
-│   ├── services/
-│   │   ├── __init__.py
-│   │   ├── category_service.py
-│   │   ├── operations_service.py
-│   │   └── product_service.py
-│   ├── static/
-│   │   ├── auc-logo.png
-│   │   ├── site.js
-│   │   └── style.css
-│   ├── templates/
-│   │   ├── base.html
-│   │   ├── login.html
-│   │   ├── manage_products.html
-│   │   ├── menu.html
-│   │   ├── orders.html
-│   │   └── reports.html
-│   └── __init__.py
-├── database/
-│   ├── base.py
-│   ├── business_queries.sql
-│   ├── connection.py
-│   ├── indexes.sql
-│   ├── init.sql
-│   ├── plans.sql
-│   └── seed.sql
-├── docs/
-│   ├── Guide_cafeteria_pour_tous.md
-│   ├── Guide_cafeteria_pour_tous.pdf
-│   ├── Rapport_technique_CS220.md
-│   └── Rapport_technique_CS220.pdf
-├── .env
-├── .env.exemple
-├── .gitignore
-├── cli.py
-├── main.py
-├── README.md
+│   ├── core/          # Configuration et composants communs
+│   ├── models/        # Modèles des tables
+│   ├── routers/       # Routes de l’API
+│   ├── schemas/       # Formats des données échangées
+│   ├── services/      # Opérations métier
+│   ├── scripte/       # Création du compte administrateur
+│   ├── static/        # CSS, JavaScript et logo
+│   └── templates/     # Pages HTML
+├── database/          # Connexion et scripts SQL
+├── docs/              # Rapport CS 220 et guide pour tous
+├── uploads/           # Images des produits
+├── cli.py             # Interface terminal
+├── main.py            # Application FastAPI
+├── run.py             # Menu de démarrage
 ├── requirements.txt
-└── run.py
+└── .env.exemple       # Exemple de configuration
 ```
 
-## 4. Fonctionnalités développées
+## Base de données
 
-### Authentification et utilisateurs
-- Inscription des utilisateurs.
-- Connexion des utilisateurs.
-- Authentification avec JWT.
-- Hachage des mots de passe.
-- Vérification de l'identité de l'utilisateur connecté.
+Les huit tables principales sont `users`, `categories`, `products`, `carts`, `cart_items`, `orders`, `order_items` et `transactions`.
 
-### Gestion des catégories
-- Création de catégories.
-- Consultation de toutes les catégories.
-- Consultation d'une catégorie par son identifiant.
-- Modification des catégories.
-- Suppression des catégories.
-- Protection des opérations administratives par rôle ADMIN.
-- Gestion des doublons et des erreurs de suppression.
+- `database/init.sql` crée les tables et leurs contraintes.
+- `database/indexes.sql` ajoute les index complémentaires.
+- `database/seed.sql` ajoute les exemples de catégories et de produits.
+- `database/business_queries.sql` contient les questions métier en SQL.
+- `database/plans.sql` contient des lectures pour observer les plans d’exécution.
 
-## 5. Base de données
+Les prix de démonstration sont arrondis à la gourde entière. La base conserve une précision de deux décimales pour les montants. Les nouvelles saisies sont exprimées directement en Gdes.
 
-Le projet utilise PostgreSQL.
-
-La base de données est composée de huit tables principales :
-
-1. `users`
-2. `categories`
-3. `products`
-4. `carts`
-5. `cart_items`
-6. `orders`
-7. `order_items`
-8. `transactions`
-
-Les relations entre les tables sont gérées avec SQLAlchemy ORM.
-
-Le fichier `database/init.sql` contient le script de création des tables et de leurs contraintes.
-
-## 6. Installation
+## Installation sous Windows
 
 ### Prérequis
+
 - Python 3.12
-- PostgreSQL
-- Git
+- PostgreSQL et ses outils en ligne de commande, dont `psql`
+- Le projet présent sur l’ordinateur
 
-### Cloner le projet
+### 1. Préparer Python
 
-```bash
-git clone https://github.com/djevenson/Cafeteria_Final_Project
-cd Cafeteria_Final_Project
-```
-
-### Créer un environnement virtuel
-
-```bash
-python -m venv venv
-```
-
-Activer l'environnement :
-
-Windows PowerShell :
+Depuis PowerShell, ouvrez le dossier du projet, puis lancez les commandes suivantes.
 
 ```powershell
+cd C:\Users\kerly\Cafeteria_final_project
+python -m venv venv
 .\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-### Installer les dépendances
+Adaptez le chemin si le projet se trouve ailleurs. Si l’environnement existe déjà, activez-le avec `.\venv\Scripts\Activate.ps1`.
 
-```bash
-pip install -r requirements.txt
+### 2. Configurer le projet
+
+Créez `.env` à partir de l’exemple s’il n’existe pas encore.
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.exemple .env }
+notepad .env
 ```
 
-## 7. Configuration
+Renseignez les paramètres de connexion PostgreSQL et les valeurs demandées par le fichier d’exemple, notamment le nom de la base et les informations du compte administrateur.
 
-Créer un fichier `.env` à la racine du projet.
+### 3. Préparer PostgreSQL
 
-Il doit contenir les paramètres de connexion PostgreSQL, la clé secrète JWT et les identifiants administrateur.
+Créez une base dédiée dans PostgreSQL. Les commandes suivantes supposent qu’elle existe déjà et que le compte indiqué peut y créer des tables. Remplacez `NOM_UTILISATEUR` et `NOM_BASE` par vos valeurs.
 
-## 8. Lancement du serveur
-
-```bash
-uvicorn app.main:app --reload
+```powershell
+psql -h localhost -U NOM_UTILISATEUR -d NOM_BASE -f database/init.sql
+psql -h localhost -U NOM_UTILISATEUR -d NOM_BASE -f database/indexes.sql
+psql -h localhost -U NOM_UTILISATEUR -d NOM_BASE -f database/seed.sql
 ```
 
-Le serveur sera accessible à l'adresse :
+Ces scripts sont prévus pour une nouvelle base. Pour une base existante, vérifiez les changements de schéma avant de les appliquer. Si PowerShell ne trouve pas `psql`, utilisez son chemin d’installation PostgreSQL ou ouvrez un terminal où cet outil est disponible.
 
-`http://127.0.0.1:8000`
+### 4. Créer le compte administrateur
 
-## 9. Documentation de l'API
+Après avoir renseigné les valeurs correspondantes dans `.env`, lancez la commande suivante pour créer le compte.
 
-FastAPI génère automatiquement une documentation interactive.
+```powershell
+python -m app.scripte.create_adm
+```
 
-Swagger UI :
+## Démarrage
 
-`http://127.0.0.1:8000/docs`
+```powershell
+python run.py
+```
 
-ReDoc :
+Choisissez **1** pour le site web, **2** pour le terminal ou **0** pour quitter. Le site est disponible à l’adresse `http://127.0.0.1:8000/site`.
 
-`http://127.0.0.1:8000/redoc`
+Pour lancer les composants séparément, démarrez le serveur depuis un terminal.
 
-## 10. Sécurité
+```powershell
+python -m uvicorn main:app --reload
+```
 
-- Les mots de passe sont stockés sous forme de hash.
-- Les routes protégées utilisent JWT.
-- Les opérations administratives sont réservées aux utilisateurs ADMIN.
-- Les informations sensibles sont stockées dans les variables d'environnement.
+Dans un second terminal, avec l’environnement Python activé, lancez ensuite le client.
 
-## 11. État du développement
+```powershell
+python cli.py
+```
 
-**Développé :**
-- Configuration initiale du Backend.
-- Connexion PostgreSQL avec SQLAlchemy.
-- Modèles des huit tables.
-- Authentification et connexion des utilisateurs.
-- Gestion des catégories (CRUD).
-- Gestion des produits.
-- Gestion des images des produits.
+Le serveur doit rester ouvert pendant l’utilisation du terminal. La documentation interactive de l’API est disponible sur `http://127.0.0.1:8000/docs` et `http://127.0.0.1:8000/redoc`.
 
-**À développer :**
-- Gestion des paniers.
-- Gestion des commandes.
-- Gestion des transactions et des soldes.
-- Tests complets de l'application.
+## Parcours de démonstration
 
-## 12. Auteur
-- Janvier Djevenson
-- Cornet Ezna
-- Dely Judekerly
-- Jane Lauramene
+1. Créez un compte client depuis le site ou le terminal.
+2. Connectez-vous comme administrateur et créditez le solde du client.
+3. Revenez au compte client, ajoutez des produits au panier et validez la commande.
+4. Connectez-vous comme administrateur et faites avancer la commande de PENDING à CONFIRMED, PREPARING, READY puis COMPLETED.
 
-Fall Semester 2026 AUC
+Le solde du compte connecté apparaît dans le bandeau et dans « Mon compte ». Dans le terminal, l’option 8 permet à l’administrateur de créditer un compte.
 
-Projet universitaire : Cafeteria Management System.
 
-Backend développé avec Python, FastAPI et PostgreSQL.
+## État et limites
+
+Le catalogue, les paniers, les commandes, le suivi, les soldes et les rapports sont implémentés. Les tests de service et les observations de plans sont décrits dans le rapport. Un parcours d’annulation ou de remboursement et un paiement bancaire externe ne sont pas disponibles. Les tests de concurrence à grande échelle restent à compléter.
+
+## Équipe
+
+Janvier Djevenson, Cornet Ezna, Dely Judekerly et Jane Lauramene  
+American University of the Caribbean, Fall 2026
