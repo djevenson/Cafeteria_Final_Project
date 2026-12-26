@@ -157,5 +157,5 @@ Le catalogue, les paniers, les commandes, le suivi, les soldes et les rapports s
 
 ## Équipe
 
-Janvier Djevenson, Cornet Ezna, Dely Judekerly et Jane Lauramene  
+Janvier Djevenson, Cornet Ezna, Dely Judekerly et Dorval Jane Lauramene  
 American University of the Caribbean, Fall 2026
