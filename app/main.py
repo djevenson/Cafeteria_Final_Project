@@ -23,6 +23,12 @@ app = FastAPI(
 )
 
 app.mount(
+    "/app", 
+    StaticFiles(directory="frontend", html=True), 
+    name="frontend"
+)
+
+app.mount(
     "/uploads",
     StaticFiles(directory=UPLOAD_DIR),
     name="uploads",
